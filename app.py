@@ -1,17 +1,3 @@
-"""
-Calculadora de sub-redes IPv4 (TINF - Trabalho T4)
-Interface web feita com Streamlit.
-
-Todos os cálculos são feitos com operações de bits (AND, OR, NOT, shifts).
-Nenhuma biblioteca de rede é utilizada (nada de ipaddress).
-
-Ideia central: um endereço IPv4 tem 32 bits, então podemos guardá-lo como
-um único número inteiro. Ex.: 192.168.1.10 vira um número de 32 bits, e
-aí as contas ficam simples:
-    rede      = ip AND mascara
-    broadcast = rede OR (NOT mascara)
-"""
-
 import streamlit as st
 
 TODOS_OS_BITS = 0xFFFFFFFF  # 32 bits todos em 1
@@ -67,8 +53,7 @@ def prefixo_para_mascara(prefixo):
     if prefixo == 0:
         return 0
     # (TODOS_OS_BITS << (32 - prefixo)) liga os bits e joga zeros à direita;
-    # o AND corta o que passou de 32 bits
-    return (TODOS_OS_BITS << (32 - prefixo)) & TODOS_OS_BITS
+    return (TODOS_OS_BITS << (32 - prefixo)) & TODOS_OS_BITS # usa o & pra cortar oq passou de 32 bits
 
 
 def mascara_para_prefixo(mascara):
@@ -117,7 +102,6 @@ def ler_mascara(texto):
 # ---------------------------------------------------------------------------
 
 def calcular(ip, mascara):
-    """Faz todos os cálculos e devolve um dicionário com os resultados."""
     ip = ip_para_inteiro(ip)
     mascara, prefixo = ler_mascara(mascara)
 
