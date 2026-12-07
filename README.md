@@ -2,6 +2,8 @@
 
 Trabalho T4 – Redes de Computadores.
 
+**Alunas:** Laura Radünz Pedro, Emanuella Bedim Zaniolo e Julia Miranda Lima
+
 Aplicação de terminal em Java que recebe um endereço IPv4 e a máscara de rede
 (em prefixo, como `/20`, ou em decimal pontuado, como `255.255.240.0`) e mostra
 as informações da rede. Todos os cálculos são feitos com operações sobre bits,
