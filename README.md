@@ -25,13 +25,6 @@ docker build -t laurocas/calculadora-subredes:latest .
 docker run -it laurocas/calculadora-subredes:latest
 ```
 
-Para publicar no Docker Hub:
-
-```bash
-docker login
-docker push laurocas/calculadora-subredes:latest
-```
-
 ## Executar sem Docker (JDK 17 ou superior)
 
 ```bash
@@ -63,17 +56,6 @@ src/
   Main.java          leitura das entradas no terminal e exibição do resultado
 Dockerfile           compila (JDK) e executa (JRE) a aplicação
 ```
-
-## Como os cálculos funcionam
-
-- **IP e máscara viram um inteiro de 32 bits:** cada octeto é encaixado com `(numero << 8) | octeto`.
-- **Prefixo para máscara:** `-1 << (32 - prefixo)` gera `prefixo` bits 1 seguidos de zeros. O `/0` é tratado à parte, porque em Java um deslocamento de 32 posições não zera o número.
-- **Máscara para prefixo:** conta quantos bits 1 a máscara tem.
-- **Validação da máscara:** invertendo a máscara, sobra `000…0111…1`; somando 1, vira uma potência de 2. Se `invertida & (invertida + 1)` der 0, os bits 1 são contíguos.
-- **Endereço de rede:** `ip & mascara` (zera os bits de host).
-- **Broadcast:** `rede | ~mascara` (liga todos os bits de host).
-- **Hosts:** `2^(32 - prefixo) - 2`, calculado como `(1L << bits) - 2`.
-- **Exceções (RFC 3021):** `/31` tem 2 hosts e `/32` tem 1 host, sem endereço de rede nem de broadcast.
 
 ## Entradas inválidas
 
