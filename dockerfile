@@ -1,15 +1,13 @@
-FROM python:3.12-slim
-
+# Etapa 1: compila o código (precisa do JDK, que tem o javac)
+FROM eclipse-temurin:21-jdk AS build
 WORKDIR /app
+COPY src/ src/
+RUN javac -encoding UTF-8 -d out src/*.java
 
-# Instala as dependências (Streamlit)
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Etapa 2: só roda (o JRE é menor, não precisa do compilador)
+FROM eclipse-temurin:21-jre
+WORKDIR /app
+COPY --from=build /app/out/ .
 
-COPY app.py .
-
-# O Streamlit usa a porta 8501 por padrão
-EXPOSE 8501
-
-# address 0.0.0.0 é necessário para o navegador acessar de fora do container
-ENTRYPOINT ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+# Programa de terminal: rodar com "docker run -it" para poder digitar
+ENTRYPOINT ["java", "Main"]
